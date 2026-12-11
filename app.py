@@ -1,6 +1,6 @@
 
 from flask import Flask, jsonify
-
+import os
 app = Flask(__name__)
 
 
@@ -27,7 +27,7 @@ def app_info():
     return jsonify({
         "application": "Azure Flask App",
         "version": "1.1",
-        "environment": "development"
+        "environment": os.getenv("APP_ENV", "development")
     })
 
 
